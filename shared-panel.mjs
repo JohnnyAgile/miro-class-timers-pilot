@@ -29,15 +29,28 @@ const displays = [];
 function addTimer(timer) {
   select.add(new Option(timer.label, timer.id));
   const row = document.createElement('li');
+  row.style.setProperty('--tile-tint', timer.tint);
+  const icon = document.createElement('span');
+  icon.className = 'timer-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = timer.icon;
+  const body = document.createElement('div');
+  body.className = 'timer-label';
   const label = document.createElement('strong');
   label.textContent = timer.label;
   const state = document.createElement('span');
-  state.setAttribute('role', 'timer');
-  state.setAttribute('aria-label', timer.label + ' time remaining');
+  state.className = 'timer-state';
   state.textContent = 'Not set';
-  row.append(label, state);
+  state.dataset.tone = 'idle';
+  const time = document.createElement('span');
+  time.className = 'timer-value';
+  time.setAttribute('role', 'timer');
+  time.setAttribute('aria-label', timer.label + ' time remaining');
+  time.textContent = '—';
+  body.append(label, state);
+  row.append(icon, body, time);
   list.append(row);
-  displays.push({ row, label, state });
+  displays.push({ row, label, state, time });
 }
 milestones.forEach(addTimer);
 
@@ -57,15 +70,17 @@ function render() {
     button.disabled = !context || saving || !allowed[button.dataset.action];
   }
   snapshotMilestones(schedule, now, Boolean(context?.groups.custom)).forEach((timer, index) => {
-    const text = [timer.display === '—' ? '' : timer.display, timer.status].filter(Boolean).join(' · ');
-    const { row, label, state } = displays[index];
+    const { row, label, state, time } = displays[index];
     row.hidden = !timer.label;
     if (label.textContent !== timer.label) {
       label.textContent = timer.label;
-      state.setAttribute('aria-label', timer.label + ' time remaining');
+      time.setAttribute('aria-label', timer.label + ' time remaining');
     }
-    if (state.textContent !== text) state.textContent = text;
-    state.style.backgroundColor = timer.color;
+    if (state.textContent !== timer.status) {
+      state.textContent = timer.status;
+      state.dataset.tone = timer.tone;
+    }
+    if (time.textContent !== timer.display) time.textContent = timer.display;
   });
 }
 

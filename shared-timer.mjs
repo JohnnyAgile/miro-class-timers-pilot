@@ -37,12 +37,12 @@ export async function connectSandbox(board, config) {
 }
 
 export const milestones = [
-  { id: 'nextBreak', label: 'Next Break' },
-  { id: 'lunchBreak', label: 'Lunch Break' },
-  { id: 'endOfClass', label: 'End of Class' }
+  { id: 'nextBreak', label: 'Next Break', icon: '☕', tint: '#e3f3ef' },
+  { id: 'lunchBreak', label: 'Lunch Break', icon: '🍴', tint: '#ffefd9' },
+  { id: 'endOfClass', label: 'End of Class', icon: '🎓', tint: '#eeeaff' }
 ];
 
-export const customTimer = { id: 'custom', label: 'Custom timer' };
+export const customTimer = { id: 'custom', label: 'Custom timer', icon: '⏱️', tint: '#e6efff' };
 
 function isTimerId(id) {
   return id === customTimer.id || milestones.some(timer => timer.id === id);
@@ -90,10 +90,10 @@ export function controlMilestone(schedule, id, action, now) {
 }
 
 function urgency(seconds) {
-  if (seconds === 0) return { status: 'Time’s up', color: '#fce2e4' };
-  if (seconds <= 60) return { status: 'Due soon', color: '#fce2e4' };
-  if (seconds <= 300) return { status: 'Approaching', color: '#fff0bd' };
-  return { status: 'On track', color: '#def3e4' };
+  if (seconds === 0) return { status: 'Time’s up', tone: 'urgent', indicator: '🔴' };
+  if (seconds <= 60) return { status: 'Due soon', tone: 'urgent', indicator: '🔴' };
+  if (seconds <= 300) return { status: 'Approaching', tone: 'warning', indicator: '🟡' };
+  return { status: 'On track', tone: 'normal', indicator: '🟢' };
 }
 
 export function snapshotMilestones(schedule, now, includeCustom = false) {
@@ -101,11 +101,11 @@ export function snapshotMilestones(schedule, now, includeCustom = false) {
   return timers.map(timer => {
     const deadline = schedule[timer.id];
     if (deadline === undefined) {
-      return { ...timer, display: '—', status: 'Not set', color: '#eef1f7', active: false };
+      return { ...timer, display: '—', status: 'Not set', tone: 'idle', indicator: '', active: false };
     }
     if (milestonePhase(deadline, now) === 'paused') {
       const frozen = countdownState(deadline.remainingMs, 0);
-      return { ...timer, ...frozen, status: 'Paused', color: '#e0ebff', active: false };
+      return { ...timer, ...frozen, status: 'Paused', tone: 'paused', indicator: 'Ⅱ', active: false };
     }
     const state = countdownState(deadline, now);
     return { ...timer, ...state, ...urgency(state.seconds), active: !state.ended };
@@ -118,15 +118,16 @@ function htmlText(label) {
 
 export async function publishMilestones(groups, snapshot, published, failures = new Set(), retryFailed = false) {
   const updates = snapshot.flatMap(timer => {
-    const content = timer.label
-      ? '<p><strong>' + htmlText(timer.label) + ' · ' + timer.display + '</strong></p><p>' + timer.status + '</p>'
-      : '<p>&nbsp;</p>';
+    const heading = timer.icon + ' ' + htmlText(timer.label) + ' · ' + timer.display;
+    const status = [timer.indicator, timer.status].filter(Boolean).join(' ');
+    const content = timer.label ? '<p><strong>' + heading + '</strong></p><p>' + status + '</p>' : '<p>&nbsp;</p>';
     return groups[timer.id].map(async strip => {
       const failed = failures.has(strip);
       if (failed ? !retryFailed : published.get(strip) === content) return;
       try {
         strip.content = content;
-        strip.style.fillColor = timer.label ? timer.color : '#ffffff';
+        strip.style.fillColor = timer.label ? timer.tint : '#ffffff';
+        strip.style.color = '#192638';
         strip.style.fontSize = timer.id === customTimer.id ? 18 : 22;
         await strip.sync();
         published.set(strip, content);
