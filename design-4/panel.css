@@ -1,0 +1,311 @@
+:root {
+  font: 14px/1.4 system-ui, sans-serif;
+  color: #192638;
+  background: #f5f7fb;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 27rem;
+  margin-inline: auto;
+  padding: 18px 16px;
+}
+
+/* Miro supplies a visible panel title above the app. */
+.shared-panel h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shared-panel {
+  overflow: hidden;
+}
+
+.shared-panel main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  padding: 12px 0 0;
+}
+
+.panel-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  padding: 3px 16px 12px;
+}
+
+.panel-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+#countdown {
+  margin: 1.75rem 0 0;
+  font-size: clamp(2.75rem, 15vw, 4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+button {
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding: 8px 10px;
+  border: 1px solid #a9b7ca;
+  border-radius: 8px;
+  color: #213850;
+  background: #fff;
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  background: #eaf0f8;
+}
+
+.primary,
+#start,
+#class-preset-form button[type="submit"] {
+  border-color: #223d5a;
+  color: #fff;
+  background: #223d5a;
+}
+
+.primary:not(:disabled):hover,
+#start:not(:disabled):hover,
+#class-preset-form button[type="submit"]:not(:disabled):hover {
+  background: #162b42;
+}
+
+button[data-action="reset"]:not(:disabled) {
+  color: #9c2837;
+}
+
+button:disabled,
+button[aria-disabled="true"] {
+  border-color: #d5dce6;
+  color: #66758a;
+  background: #edf1f6;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #415ac7;
+  outline-offset: 2px;
+}
+
+input,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  min-inline-size: 0;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 1px solid #a9b7ca;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+label,
+legend {
+  color: #32445a;
+  font-weight: 650;
+}
+
+label > input {
+  display: block;
+  margin-block-start: 4px;
+}
+
+#milestone-status {
+  display: grid;
+  gap: 6px;
+  margin: 0 16px 8px;
+  padding: 0;
+  list-style: none;
+}
+
+#milestone-status li:not([hidden]) {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 30px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: var(--tile-tint);
+}
+
+.timer-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 65%);
+  font-size: 17px;
+}
+
+.timer-label {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.timer-value {
+  color: #192638;
+  font-size: clamp(15px, 5.5vw, 24px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.timer-state {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #3d4c60;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.timer-state::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--state-color, #687589);
+}
+
+.timer-state[data-tone="normal"] { --state-color: #14734f; }
+.timer-state[data-tone="warning"] { --state-color: #8b5300; }
+.timer-state[data-tone="urgent"] { --state-color: #b0263c; }
+.timer-state[data-tone="paused"] { --state-color: #52429b; }
+
+.setup,
+#class-presets {
+  padding: 11px;
+  border: 1px solid #d7e0eb;
+  border-radius: 11px;
+  background: #fff;
+}
+
+#break-form,
+#custom-fields:not([hidden]),
+#class-preset-form,
+#class-durations {
+  display: grid;
+  gap: 8px;
+}
+
+#timer-controls {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#timer-controls button {
+  grid-column: span 2;
+}
+
+#timer-controls button:nth-child(-n+2) {
+  grid-column: span 3;
+}
+
+.duration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#class-presets {
+  margin-block-start: 10px;
+}
+
+#class-presets summary {
+  display: list-item;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  margin: -11px;
+  padding: 11px;
+  border-radius: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#class-presets[open] summary {
+  margin-block-end: 5px;
+}
+
+#class-durations fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #d7e0eb;
+  border-radius: 8px;
+}
+
+.shared-panel p {
+  margin: 0;
+}
+
+
+#input-error {
+  color: #9c2837;
+  font-weight: 650;
+}
+
+#class-feedback:empty,
+#custom-feedback:empty {
+  display: none;
+}
+
+footer {
+  display: grid;
+  gap: 5px;
+  margin-block-start: 12px;
+  color: #44546b;
+  font-size: 12px;
+}
+
+#status {
+  color: #273d56;
+  font-weight: 650;
+}
+
+@media (max-width: 290px) {
+  main { padding-inline: 10px; }
+  #milestone-status { margin-inline: 10px; }
+  .panel-scroll { padding-inline: 10px; }
+  #timer-controls button { padding-inline: 4px; }
+}
+
+@media (max-height: 340px) {
+  .shared-panel main { padding-block-start: 6px; }
+  #milestone-status { gap: 4px; margin-block-end: 5px; }
+  #milestone-status li:not([hidden]) { min-block-size: 26px; padding-block: 3px; }
+  .timer-icon { height: 26px; }
+}
