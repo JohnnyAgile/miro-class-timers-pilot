@@ -1,0 +1,21 @@
+{
+  "instructorDigest": "d14fdf368ed89750b665267c14c86ba24b9794e94e9997b417d212302e650b56",
+  "boards": {
+    "uXjVEDcafJM=": {
+      "timerStrips": {
+        "nextBreak": [
+          "3458764693410533802"
+        ],
+        "lunchBreak": [
+          "3458764693410533814"
+        ],
+        "endOfClass": [
+          "3458764693410533822"
+        ],
+        "custom": [
+          "3458764693410533832"
+        ]
+      }
+    }
+  }
+}
