@@ -1,0 +1,126 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172237;
+  background: #f7f9fc;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 24rem;
+  padding: 1.5rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+}
+
+#countdown {
+  margin: 1.75rem 0 0;
+  font-size: clamp(2.75rem, 15vw, 4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+#status {
+  margin: 0.75rem 0 1.25rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #153b70;
+  border-radius: 0.5rem;
+  color: #fff;
+  background: #153b70;
+  font: inherit;
+}
+
+button[aria-disabled="true"] {
+  color: #2d3b52;
+  background: #e5ebf3;
+  border-color: #8292ac;
+}
+
+button:focus-visible {
+  outline: 3px solid #0a6a61;
+  outline-offset: 3px;
+}
+
+#break-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+button:disabled {
+  color: #2d3b52;
+  background: #e5ebf3;
+  border-color: #8292ac;
+}
+
+input,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.3rem;
+  font: inherit;
+}
+
+#milestone-status {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+
+#milestone-status li:not([hidden]) {
+  display: grid;
+  gap: 0.15rem;
+}
+
+#milestone-status span {
+  padding: 0.3rem 0.45rem;
+  border-radius: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.duration-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+#custom-fields:not([hidden]),
+#class-preset-form,
+#class-durations {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.secondary {
+  background: #fff;
+  color: #153b70;
+}
+
+#class-presets summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+}
+
+#class-durations fieldset {
+  margin: 0;
+  padding: 0.45rem;
+  border: 1px solid #8292ac;
+}

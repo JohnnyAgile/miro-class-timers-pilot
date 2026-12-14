@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Timers</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="https://miro.com/app/static/sdk/v2/miro.js"></script>
+  <script type="module" src="shared-panel.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Class Timers</h1>
+    <form id="break-form">
+      <label for="milestone">Class timer</label>
+      <select id="milestone"></select>
+      <div id="custom-fields" hidden>
+        <label for="custom-name">Timer name</label>
+        <input id="custom-name" type="text" maxlength="64" autocomplete="off">
+        <label for="custom-presets">Saved custom timers</label>
+        <select id="custom-presets"><option value="">Choose a saved timer</option></select>
+      </div>
+      <div class="duration-fields">
+        <label>Minutes <input id="minutes" type="number" min="0" max="1440" step="1" value="5" required></label>
+        <label>Seconds <input id="seconds" type="number" min="0" max="59" step="1" value="0" required></label>
+      </div>
+      <p id="input-error" role="alert" hidden></p>
+      <button id="apply" disabled>Start countdown</button>
+      <button id="save-custom" class="secondary" type="button" hidden disabled>Save name and duration</button>
+      <p id="custom-feedback" role="status" hidden></p>
+    </form>
+    <div id="timer-controls" role="group" aria-label="Selected timer controls">
+      <button type="button" data-action="less" disabled>−5 min</button>
+      <button type="button" data-action="more" disabled>+5 min</button>
+      <button type="button" data-action="pause" disabled>Pause</button>
+      <button type="button" data-action="resume" disabled>Resume</button>
+      <button type="button" data-action="reset" disabled>Reset</button>
+    </div>
+    <ul id="milestone-status" aria-label="Class timer status"></ul>
+    <details id="class-presets" hidden>
+      <summary>Class presets</summary>
+      <form id="class-preset-form">
+        <p>Save the three durations for use on another board in this browser.</p>
+        <label for="saved-class">Saved class presets</label>
+        <select id="saved-class"><option value="">Choose a saved preset</option></select>
+        <label for="class-name">Preset name</label>
+        <input id="class-name" type="text" maxlength="64" autocomplete="off">
+        <div id="class-durations"></div>
+        <p>Starting all three replaces any running or paused class countdowns.</p>
+        <button type="button" id="save-class" class="secondary">Save class preset</button>
+        <button type="submit">Start all three</button>
+        <p id="class-feedback" role="status"></p>
+      </form>
+    </details>
+    <p id="status" role="status">Connecting to the sandbox board…</p>
+    <button id="retry" type="button" hidden>Retry board update</button>
+    <p>Keep the Miro board open while timers run.</p>
+  </main>
+</body>
+</html>
